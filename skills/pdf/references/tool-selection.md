@@ -31,9 +31,14 @@ Pick the smallest tool that preserves the PDF features that matter.
   fonts, images, and browser/Node workflows.
 - pdf.js: browser-grade rendering and viewer workflows, useful for web
   previews, browser tests, and pixel-based visual QA.
-- reportlab: programmatic PDF generation when layout is controlled by code.
-- WeasyPrint/Chrome print: HTML/CSS-to-PDF generation when source is naturally
-  HTML and browser rendering is the intended layout engine.
+- Chrome/Chromium headless print: preferred HTML/CSS-to-PDF route for new
+  reports, CJK typography, and complex tables (`--headless=new --disable-gpu
+  --no-pdf-header-footer --print-to-pdf=out.pdf`). On macOS, check
+  `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"` in addition
+  to `PATH` (`google-chrome`, `chromium`).
+- WeasyPrint: HTML/CSS-to-PDF generation when installed in a Python environment.
+- reportlab: programmatic PDF generation when layout is controlled directly by
+  Python coordinates.
 
 ## Risk Rules
 

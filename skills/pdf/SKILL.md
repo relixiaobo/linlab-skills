@@ -27,6 +27,15 @@ installing/enabling the minimum local dependency when appropriate, switching to
 an equivalent available tool that preserves the PDF contract, or reporting the
 exact missing dependency and install command.
 
+- For Python packages, prefer `uv run --no-project --with <pkg> python ...`
+  when `uv` is available, or an isolated `python3 -m venv` otherwise. Do not
+  run `python3 -m pip install --user` on externally managed Python environments
+  (macOS Homebrew / PEP 668).
+- For headless browser PDF printing on macOS, check app bundle binaries such as
+  `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"` (and
+  Chromium/Edge bundles) in addition to `PATH` binaries (`google-chrome`,
+  `chromium`).
+
 ## Route
 
 1. Identify the job: inspect, read/extract, render/QA, create PDF, merge/split,
@@ -64,8 +73,10 @@ exact missing dependency and install command.
    - OCRmyPDF/Tesseract for scanned PDFs when available.
    - PyMuPDF/PDFium/pdf.js for high-quality rendering or coordinate work when
      available and licensing/environment constraints fit the task.
-   - reportlab/WeasyPrint/Chrome print for new PDFs, selected by source format
-     and layout complexity.
+   - Headless Chrome/Chromium HTML+CSS print (preferred for new reports, CJK
+     typography, and rich tables via `--headless=new --disable-gpu
+     --no-pdf-header-footer --print-to-pdf=out.pdf`), WeasyPrint, or reportlab
+     for programmatic fixed-coordinate PDFs.
 7. Verify before delivering:
    - Re-inspect the output PDF.
    - Render representative pages, or every page for short/high-stakes files.
@@ -92,6 +103,9 @@ Load only the reference needed for the current route:
   delivery QA reports.
 
 ## Scripts
+
+Resolve `{baseDir}` to the directory containing the `SKILL.md` file you actually
+loaded (do not guess another agent's skill directory).
 
 - `python3 {baseDir}/scripts/pdf_tool.py inspect file.pdf --out report.json`
   reports page count, metadata, page sizes, encryption, form fields, outlines,
