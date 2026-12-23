@@ -171,6 +171,9 @@ Load only the reference needed for the current route:
 
 ## Scripts
 
+Resolve `{baseDir}` to the directory containing the `SKILL.md` file you actually
+loaded (do not guess another agent's skill directory).
+
 - `python3 {baseDir}/scripts/spec_check.py inspect product-spec.md --out report.json`
   checks Markdown product spec artifacts for required sections, stable IDs,
   acceptance criteria, placeholders, unresolved clarification markers, vague

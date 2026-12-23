@@ -6,7 +6,7 @@ archetype before choosing the core layout set, then adapt its sequence to the
 real audience and evidence.
 
 The executable catalog is `assets/archetypes/index.json`. Run
-`node scripts/studio_tool.mjs archetypes` to inspect it or initialize a project
+`node {baseDir}/scripts/studio_tool.mjs archetypes` to inspect it or initialize a project
 with `--archetype <id>`.
 
 ## Included Archetypes

@@ -7,10 +7,10 @@ PPTX compilation, notes patching, PPTX inspection, and visual comparison.
 ## Commands
 
 ```bash
-node scripts/studio_tool.mjs themes
-node scripts/studio_tool.mjs archetypes
-node scripts/studio_tool.mjs layouts
-node scripts/studio_tool.mjs init work/deck \
+node {baseDir}/scripts/studio_tool.mjs themes
+node {baseDir}/scripts/studio_tool.mjs archetypes
+node {baseDir}/scripts/studio_tool.mjs layouts
+node {baseDir}/scripts/studio_tool.mjs init work/deck \
   --theme analytical-ledger --archetype research-report
 cd work/deck && npm install
 node studio.mjs doctor .

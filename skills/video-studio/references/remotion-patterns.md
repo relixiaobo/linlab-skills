@@ -85,7 +85,7 @@ Run the skill QA after Remotion render, with the delivery profile so missing
 sound/subtitles/music are caught:
 
 ```bash
-python3 {skill}/scripts/qa_video.py renders/final.mp4 \
+python3 {baseDir}/scripts/qa_video.py renders/final.mp4 \
   --profile social --captions public/captions.srt --bgm-declared
 ```
 
@@ -124,7 +124,7 @@ import { Captions } from "./Captions";
 You already have the script, so authoring subtitles needs no ASR:
 
 ```bash
-python3 {skill}/scripts/captions_from_script.py \
+python3 {baseDir}/scripts/captions_from_script.py \
   --script storyboard-lines.json \
   --srt-out public/captions.srt
 ```

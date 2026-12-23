@@ -32,6 +32,11 @@ failure by installing/enabling the minimum local dependency when appropriate,
 switching to an equivalent available tool that preserves the workbook contract,
 or reporting the exact missing dependency and install command.
 
+- For Python packages, prefer `uv run --no-project --with <pkg> python ...`
+  when `uv` is available, or an isolated `python3 -m venv` otherwise. Do not
+  run `python3 -m pip install --user` on externally managed Python environments
+  (macOS Homebrew / PEP 668).
+
 ## Route
 
 If a selected host spreadsheet Skill owns authoring or delivery, use its engine
@@ -105,6 +110,9 @@ Load only the reference needed for the current route:
 - `references/verification.md` for workbook QA and delivery reports.
 
 ## Scripts
+
+Resolve `{baseDir}` to the directory containing the `SKILL.md` file you actually
+loaded (do not guess another agent's skill directory).
 
 - `python3 {baseDir}/scripts/workbook_tool.py inspect file.xlsx --out report.json`
   inspects XLSX structure, sheets, dimensions, formulas, named ranges, tables,

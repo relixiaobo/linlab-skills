@@ -50,7 +50,7 @@ definitions and caveats beside the claim, not only in a final bibliography.
 ## Validation
 
 ```bash
-python3 scripts/evidence_tool.py check evidence-ledger.json \
+python3 {baseDir}/scripts/evidence_tool.py check evidence-ledger.json \
   --html deck.html --out qa/evidence-report.json
 ```
 

@@ -15,10 +15,10 @@ Each package under `assets/themes/<id>/` contains:
 - metadata in `assets/themes/index.json`, including fit, avoid cases, energy,
   density, asset bias, CJK fallbacks, and export risks.
 
-Run `node scripts/studio_tool.mjs themes` to inspect metadata and
-`node scripts/studio_tool.mjs init <dir> --theme <id> --archetype <id>` to
+Run `node {baseDir}/scripts/studio_tool.mjs themes` to inspect metadata and
+`node {baseDir}/scripts/studio_tool.mjs init <dir> --theme <id> --archetype <id>` to
 create a project. Maintainers regenerate all previews with
-`node scripts/render_theme_previews.mjs`.
+`node {baseDir}/scripts/render_theme_previews.mjs`.
 
 ## Selection
 

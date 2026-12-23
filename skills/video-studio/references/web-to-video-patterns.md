@@ -22,14 +22,15 @@ or platform dependencies are missing, resolve the smallest missing piece:
 
 ```bash
 npm install playwright
-npx playwright install --with-deps chromium
+npx playwright install chromium
 ```
 
-2. Use Python Playwright only when a Python path is the best fit:
+(On Linux servers missing browser OS libraries, run `npx playwright install --with-deps chromium` when permissions allow.)
+
+2. Use Python Playwright only when a Python path is the best fit (use `uv run --no-project --with playwright` or an isolated `venv`, not `pip install --user`):
 
 ```bash
-pip install playwright
-python -m playwright install --with-deps chromium
+uv run --no-project --with playwright python -m playwright install chromium
 ```
 
 3. If the server cannot install Chromium/deps:
@@ -58,7 +59,7 @@ If `window.__seek` does not exist, use real-time stepping only for simple record
 ## Capture Command Shape
 
 ```bash
-node scripts/capture_web_frames.mjs \
+node {baseDir}/scripts/capture_web_frames.mjs \
   --url http://localhost:3000 \
   --out-dir frames \
   --width 1080 \
@@ -123,7 +124,7 @@ After the final encode, run the delivery QA so a silent/captionless capture is
 caught:
 
 ```bash
-python3 {skill}/scripts/qa_video.py output.mp4 \
+python3 {baseDir}/scripts/qa_video.py output.mp4 \
   --profile social --captions captions.srt --bgm-declared
 ```
 

@@ -5,10 +5,10 @@ Run QA for every final video, regardless of render engine. Use
 enforced, not just measured:
 
 ```bash
-python3 {skill}/scripts/qa_video.py renders/final.mp4 \
+python3 {baseDir}/scripts/qa_video.py renders/final.mp4 \
   --manifest render_manifest.json        # derives expectations + voiceover from the manifest
 # or
-python3 {skill}/scripts/qa_video.py renders/final.mp4 \
+python3 {baseDir}/scripts/qa_video.py renders/final.mp4 \
   --profile social --captions media/assets/subtitles.srt \
   --bgm-declared --voiceover media/audio/voiceover.mp3
 ```

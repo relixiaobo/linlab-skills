@@ -17,7 +17,7 @@ reach for this only when a column needs visual encoding.
 ## How to render
 
 ```
-python3 scripts/render_table.py \
+python3 {baseDir}/scripts/render_table.py \
   --data analysis_runs/<id>/guardrails.csv \
   --spec analysis_runs/<id>/guardrails.spec.json \
   --title "Experiment guardrails" --subtitle "treatment vs control · n/arm" \
