@@ -20,7 +20,7 @@ Use this path only when the task needs Manim. If `manim`, TeX, or Typst is
 missing, resolve that execution-time failure by installing/enabling only the
 missing piece or by using the `manimcommunity/manim` Docker image.
 
-- `manim` available (e.g. via `uv run --no-project --with manim manim ...`, an isolated `venv`, or the Docker image).
+- `manim` available on `PATH` (e.g. run via `uv run --no-project --with manim python {baseDir}/scripts/render_manim.py ...`, an activated isolated `venv`, or the Docker image).
 - A TeX distribution for `mathtex` / `tex_transform` (e.g. TeX Live / MacTeX), or
   Manim's Typst backend. `text` and `axes_plot` do NOT need TeX.
 - `scripts/doctor.py` can help diagnose optional `manim` / `latex` availability

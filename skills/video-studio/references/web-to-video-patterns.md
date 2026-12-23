@@ -59,7 +59,7 @@ If `window.__seek` does not exist, use real-time stepping only for simple record
 ## Capture Command Shape
 
 ```bash
-node scripts/capture_web_frames.mjs \
+node {baseDir}/scripts/capture_web_frames.mjs \
   --url http://localhost:3000 \
   --out-dir frames \
   --width 1080 \

@@ -5,7 +5,7 @@ are known. Themes control visual grammar; archetypes control sequence; layouts
 control composition.
 
 The executable catalog is `assets/layouts/index.json`. Run
-`node scripts/studio_tool.mjs layouts` to inspect the metadata. Every slide must
+`node {baseDir}/scripts/studio_tool.mjs layouts` to inspect the metadata. Every slide must
 declare `data-layout`; use `custom-composition` only when the registered library
 cannot express the content faithfully.
 
