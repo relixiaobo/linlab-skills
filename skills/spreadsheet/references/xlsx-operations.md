@@ -9,7 +9,7 @@ and content types. Treat them as structured packages, not as single flat files.
 Use:
 
 ```bash
-python3 scripts/workbook_tool.py inspect input.xlsx --out report.json
+python3 {baseDir}/scripts/workbook_tool.py inspect input.xlsx --out report.json
 ```
 
 Read the report for:
@@ -26,7 +26,7 @@ Read the report for:
 For formula workbooks, prefer a real recalculation pass before delivery:
 
 ```bash
-python3 scripts/workbook_tool.py recalc input.xlsx --output recalculated.xlsx --out recalc-report.json
+python3 {baseDir}/scripts/workbook_tool.py recalc input.xlsx --output recalculated.xlsx --out recalc-report.json
 ```
 
 This command uses LibreOffice when available and then runs the same package

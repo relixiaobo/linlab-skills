@@ -7,13 +7,13 @@ Use FFmpeg for local-edit and final packaging whenever possible.
 Use the bundled renderer for v1 manifests:
 
 ```bash
-python3 {skill}/scripts/render_ffmpeg.py render_manifest.json --base-dir /path/to/project
+python3 {baseDir}/scripts/render_ffmpeg.py render_manifest.json --base-dir /path/to/project
 ```
 
 Inspect the generated command plan without requiring FFmpeg:
 
 ```bash
-python3 {skill}/scripts/render_ffmpeg.py render_manifest.json --dry-run --plan-output verify/render-plan.json
+python3 {baseDir}/scripts/render_ffmpeg.py render_manifest.json --dry-run --plan-output verify/render-plan.json
 ```
 
 The renderer supports:

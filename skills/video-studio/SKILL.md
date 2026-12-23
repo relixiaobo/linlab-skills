@@ -35,6 +35,13 @@ appropriate, switch to another available engine when it preserves the result, or
 report the exact missing dependency and install command. Do not require
 dependencies for workflows you did not use.
 
+- For Python packages, prefer `uv run --no-project --with <pkg> python ...`
+  when `uv` is available, or an isolated `python3 -m venv` otherwise. Do not
+  run `python3 -m pip install --user` on externally managed Python environments
+  (macOS Homebrew / PEP 668).
+- Resolve `{baseDir}` to the directory containing the `SKILL.md` file you
+  actually loaded (do not guess another agent's skill directory).
+
 Use `scripts/doctor.py` only for troubleshooting a complex environment failure
 or when the user asks for diagnostics; it is not a default lifecycle step.
 

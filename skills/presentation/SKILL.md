@@ -73,6 +73,11 @@ link, notes, and full-slide raster coverage.
 
 ### Studio Tool
 
+Resolve `{baseDir}` to the directory containing the `SKILL.md` file you actually
+loaded (do not guess another agent's skill directory). For any needed Python
+packages, prefer `uv run --no-project --with <pkg> python ...` or an isolated
+`python3 -m venv` instead of `pip install --user` (PEP 668).
+
 Start a project from the executable template, selected theme, and narrative
 archetype:
 

@@ -33,7 +33,10 @@ optional: `build_report.py` needs `jinja2`, `render_chart.py` needs
 Parquet/xlsx need `pyarrow`/`openpyxl`, and `query_database.py` needs
 `sqlalchemy` plus a driver. A script that needs an absent package exits with a
 clear "X is required" message — install just that one; the trust machinery never
-depends on the presentation layer.
+depends on the presentation layer. Prefer
+`uv run --no-project --with <pkg> python ...` when `uv` is available, or an
+isolated `python3 -m venv` otherwise; do not run `pip install --user` on
+externally managed Python environments (PEP 668).
 
 ## Start Here
 
@@ -144,6 +147,9 @@ For domain-specific analysis, read one domain reference before planning:
 - Academic/statistical research: `references/domains/research-statistics.md`
 
 ## Bundled Scripts
+
+Resolve `{baseDir}` to the directory containing the `SKILL.md` file you actually
+loaded (do not guess another agent's skill directory).
 
 - Profile a file:
   `python3 {baseDir}/scripts/profile_dataset.py path/to/data.csv --out analysis_runs/<run_id>/profile`

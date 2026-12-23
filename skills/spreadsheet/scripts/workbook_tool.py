@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import posixpath
 import re
 import shutil
@@ -196,6 +197,21 @@ def office_command() -> Optional[str]:
         found = shutil.which(candidate)
         if found:
             return found
+    extra_paths = [
+        Path("/Applications/LibreOffice.app/Contents/MacOS/soffice"),
+        Path("~/Applications/LibreOffice.app/Contents/MacOS/soffice"),
+        Path("/opt/libreoffice/program/soffice"),
+        Path("/usr/lib/libreoffice/program/soffice"),
+    ]
+    if sys.platform.startswith("win"):
+        for env_var in ("ProgramFiles", "ProgramFiles(x86)"):
+            root = os.environ.get(env_var)
+            if root:
+                extra_paths.append(Path(root) / "LibreOffice" / "program" / "soffice.exe")
+    for path in extra_paths:
+        expanded = path.expanduser()
+        if expanded.is_file() and os.access(expanded, os.X_OK):
+            return str(expanded)
     return None
 
 

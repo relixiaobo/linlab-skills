@@ -133,7 +133,7 @@ package/
 Use the bundled helper:
 
 ```bash
-python3 {skill}/scripts/build_publish_package.py \
+python3 {baseDir}/scripts/build_publish_package.py \
   --platform instagram \
   --video renders/final.mp4 \
   --cover package/cover.png \
@@ -147,7 +147,7 @@ python3 {skill}/scripts/build_publish_package.py \
 Generate a simple cover when the user has not supplied one:
 
 ```bash
-python3 {skill}/scripts/make_cover.py \
+python3 {baseDir}/scripts/make_cover.py \
   --title "Title" \
   --subtitle "Subtitle" \
   --video renders/final.mp4 \

@@ -20,7 +20,7 @@ Use this path only when the task needs Manim. If `manim`, TeX, or Typst is
 missing, resolve that execution-time failure by installing/enabling only the
 missing piece or by using the `manimcommunity/manim` Docker image.
 
-- `manim` on PATH (`pip install manim`, or the Docker image).
+- `manim` available (e.g. via `uv run --no-project --with manim manim ...`, an isolated `venv`, or the Docker image).
 - A TeX distribution for `mathtex` / `tex_transform` (e.g. TeX Live / MacTeX), or
   Manim's Typst backend. `text` and `axes_plot` do NOT need TeX.
 - `scripts/doctor.py` can help diagnose optional `manim` / `latex` availability
@@ -49,7 +49,7 @@ background ──composite_overlay.py──────────────�
    storyboard ids.
 3. **Render the transparent layer:**
    ```bash
-   python3 scripts/render_manim.py \
+   python3 {baseDir}/scripts/render_manim.py \
      --spec spec.json --storyboard storyboard.json \
      --scene-name MathOverlay --out-dir work/manim
    ```
@@ -59,7 +59,7 @@ background ──composite_overlay.py──────────────�
    Use `--emit-only` to inspect the generated Manim Python without rendering.
 4. **Composite over a background:**
    ```bash
-   python3 scripts/composite_overlay.py \
+   python3 {baseDir}/scripts/composite_overlay.py \
      --overlay work/manim/MathOverlay.mov \
      --background color:#0b1020 \
      --out media/raw/math_layer.mp4 --sidecar work/manim/MathOverlay.overlay.json
@@ -117,7 +117,7 @@ geometry, `ValueTracker` updaters), write a normal Manim `Scene` and render it
 transparently:
 
 ```bash
-python3 scripts/render_manim.py \
+python3 {baseDir}/scripts/render_manim.py \
   --scene-file my_scene.py --scene-name MyScene --out-dir work/manim
 ```
 

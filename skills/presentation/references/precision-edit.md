@@ -38,13 +38,13 @@ permission to alter unrelated XML inside that part.
 ## Portable Commands
 
 ```bash
-python3 scripts/pptx_tool.py inspect source.pptx --out before.json
-python3 scripts/pptx_tool.py gate source.pptx --out baseline-gate.json
-python3 scripts/pptx_tool.py inspect edited.pptx --out after.json
-python3 scripts/pptx_tool.py compare before.json after.json --out semantic-diff.json
-python3 scripts/pptx_tool.py package-diff source.pptx edited.pptx \
+python3 {baseDir}/scripts/pptx_tool.py inspect source.pptx --out before.json
+python3 {baseDir}/scripts/pptx_tool.py gate source.pptx --out baseline-gate.json
+python3 {baseDir}/scripts/pptx_tool.py inspect edited.pptx --out after.json
+python3 {baseDir}/scripts/pptx_tool.py compare before.json after.json --out semantic-diff.json
+python3 {baseDir}/scripts/pptx_tool.py package-diff source.pptx edited.pptx \
   --allow 'ppt/slides/slide7.xml' --out package-diff.json
-python3 scripts/pptx_tool.py gate edited.pptx --baseline before.json --out final-gate.json
+python3 {baseDir}/scripts/pptx_tool.py gate edited.pptx --baseline before.json --out final-gate.json
 ```
 
 `compare` proves technical and semantic snapshot differences; package scope is

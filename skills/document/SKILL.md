@@ -29,6 +29,11 @@ installing/enabling the minimum local dependency when appropriate, switching to
 an equivalent available tool that preserves the document contract, or reporting
 the exact missing dependency and install command.
 
+- For Python packages, prefer `uv run --no-project --with <pkg> python ...`
+  when `uv` is available, or an isolated `python3 -m venv` otherwise. Do not
+  run `python3 -m pip install --user` on externally managed Python environments
+  (macOS Homebrew / PEP 668).
+
 ## Route
 
 1. Identify the job: create, rewrite, edit, review, redline, comment, inspect,
@@ -89,6 +94,9 @@ Load only the reference needed for the current route:
 - `references/verification.md` for source-fidelity, structural, and format QA.
 
 ## Scripts
+
+Resolve `{baseDir}` to the directory containing the `SKILL.md` file you actually
+loaded (do not guess another agent's skill directory).
 
 - `python3 {baseDir}/scripts/docx_tool.py inspect file.docx --out report.json` inspects DOCX package structure, headings, sections, tables, comments, tracked changes, relationships, media, headers/footers, notes, manual bullets, and placeholder-like text.
 - `node {baseDir}/scripts/markdown_tool.mjs inspect draft.md --out report.json` inspects Markdown/HTML-like drafts for headings, hierarchy jumps, long paragraphs, tables, local asset references, remote dependencies, and placeholder-like text.

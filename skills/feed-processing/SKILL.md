@@ -44,6 +44,9 @@ Resolve four things before fetching:
 
 ## Workflow
 
+Resolve `{baseDir}` to the directory containing the `SKILL.md` file you actually
+loaded (do not guess another agent's skill directory).
+
 1. Normalize source-like inputs with
    `node {baseDir}/scripts/source_list.mjs --input <file> --out <sources.json>`.
 2. Discover feed URLs for page URLs when needed with

@@ -13,7 +13,7 @@ once by editing `theme.json`; never restyle a single template by hand.
 ## How to render
 
 ```
-python3 scripts/render_chart.py \
+python3 {baseDir}/scripts/render_chart.py \
   --template <name> \
   --data <file.csv|tsv|parquet|json|xlsx> \
   --map <role=column,role=column> \
