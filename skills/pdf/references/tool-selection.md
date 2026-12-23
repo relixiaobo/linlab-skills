@@ -38,9 +38,7 @@ Pick the smallest tool that preserves the PDF features that matter.
   to `PATH` (`google-chrome`, `chromium`).
 - WeasyPrint: HTML/CSS-to-PDF generation when installed in a Python environment.
 - reportlab: programmatic PDF generation when layout is controlled directly by
-  Python coordinates. When installing Python PDF libraries on macOS/PEP 668
-  systems, use `uv run --with <pkg> python3 ...` or a `venv` instead of
-  `pip install --user`.
+  Python coordinates.
 
 ## Risk Rules
 

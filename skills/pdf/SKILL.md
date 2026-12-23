@@ -27,9 +27,9 @@ installing/enabling the minimum local dependency when appropriate, switching to
 an equivalent available tool that preserves the PDF contract, or reporting the
 exact missing dependency and install command.
 
-- For Python packages, prefer `uv run --with <pkg> python3 ...` when `uv` is
-  available, or an isolated `python3 -m venv` otherwise. Do not run
-  `python3 -m pip install --user` on externally managed Python environments
+- For Python packages, prefer `uv run --no-project --with <pkg> python ...`
+  when `uv` is available, or an isolated `python3 -m venv` otherwise. Do not
+  run `python3 -m pip install --user` on externally managed Python environments
   (macOS Homebrew / PEP 668).
 - For headless browser PDF printing on macOS, check app bundle binaries such as
   `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"` (and
