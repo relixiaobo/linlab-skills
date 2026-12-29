@@ -27,7 +27,7 @@ Keep the two decisions independent (a Quick check can still warrant a shareable 
 2. **Decision 2 — Deliverable (scales with consumption, not stakes)**:
    - **Answer in chat**: single fact or iterative exploration.
    - **Chat + one chart/table**: render via `render_chart.py` / `render_table.py` when one visual lands the point.
-   - **Self-contained HTML report (`build_report.py`)**: shared/revisited decision records or multi-finding analyses. **Shareable reports are HTML only** (never deliver a Markdown report; `findings_ledger.tsv` and internal `profile.md` notes are working/audit artifacts). Default to the lightest form and offer the upgrade.
+   - **Self-contained HTML report (`build_report.py`)**: shared/revisited decision records or multi-finding analyses. **Shareable reports are HTML only** (do not produce an unrequested Markdown report unless the user explicitly asks for a `.md` file; `findings_ledger.tsv` and internal `profile.md` notes are working/audit artifacts). Default to the lightest form and offer the upgrade.
 3. **The Floor (mandatory at every tier, including Quick)**:
    - State the load-bearing metric/filter definition inline (never a bare percentage).
    - Carry data-quality caveats surfaced by profiling (duplicates, zero-as-missing, NULL keys, partial periods).

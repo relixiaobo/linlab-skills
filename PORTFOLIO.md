@@ -11,8 +11,8 @@ retiring skills.
 - `watch`: useful, but boundary or trigger behavior needs more evidence.
 - `candidate-retire`: likely overlaps with base model capability or another
   skill; do not expand without a new concrete reason.
-- `archived`: kept for reference, but removed from default installation and
-  active maintenance.
+- `archived`: kept for reference, but excluded from active installation and
+  maintenance.
 - `planned`: worth building only after the boundary and handoff contract are
   clear.
 
@@ -109,8 +109,8 @@ skill or rely on the base model.
 
 ## Research Skill Decision Record
 
-Decision: archive `research` under `archive/research` and remove it from the
-default install list.
+Decision: archive `research` under `archive/research` and exclude it from active
+installation.
 
 Reasons:
 

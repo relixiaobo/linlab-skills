@@ -21,7 +21,8 @@ Definition of done for a deliverable video:
 1. **Sound** — audible audio track (`volumedetect` above silence floor). Never
    ship a silent deliverable.
 2. **Music** — fitting royalty-free background-music bed mixed low (`~0.08–0.18`)
-   and ducked under narration, with source/license recorded in package metadata.
+   and ducked under narration (unless explicitly waived by the user), with
+   source/license recorded in package metadata.
 3. **Captions (when requested)** — placed inside the platform `captionZone` and
    formatted as short sequential cues.
 

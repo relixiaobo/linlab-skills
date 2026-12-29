@@ -31,10 +31,10 @@ Choose one primary workflow, then layer soundtrack/sync and QA references as nee
 
 | Request | Workflow | Read |
 | --- | --- | --- |
-| Trim, merge, crop, subtitle, mix, compress, convert, reframe existing video | `local-edit` | `references/ffmpeg-patterns.md`, `references/schemas.md` |
-| Social/short-form package (Instagram, TikTok, Reels, Shorts, Snapchat) | `platform-package` | `references/platform-profiles.md`, `references/sound-captions-sync.md`, `references/qa-rules.md` |
+| Trim, merge, crop, subtitle, mix, compress, convert, reframe existing video | `local-edit` | `references/ffmpeg-patterns.md`, `references/schemas.md`, `references/qa-rules.md` (plus `references/sound-captions-sync.md` whenever touching captions, narration, or BGM) |
+| Social/short-form package (Instagram, TikTok, Reels, Shorts, Snapchat) | `platform-package` | `references/platform-profiles.md`, `references/ffmpeg-patterns.md`, `references/sound-captions-sync.md`, `references/schemas.md`, `references/qa-rules.md` |
 | Generate video from script, data, assets, or motion template | `code-render` | `references/remotion-patterns.md`, `references/sound-captions-sync.md`, `references/schemas.md`, `references/qa-rules.md` |
-| Math, LaTeX formulas, derivations, graphs, or geometric construction | `code-render` (Manim overlay) | `references/manim-patterns.md`, `references/sound-captions-sync.md`, `references/qa-rules.md` |
+| Math, LaTeX formulas, derivations, graphs, or geometric construction | `code-render` (Manim overlay) | `references/manim-patterns.md`, `references/sound-captions-sync.md`, `references/schemas.md`, `references/qa-rules.md` |
 | Turn URL, web app, dashboard, or HTML into video | `web-to-video` | `references/web-to-video-patterns.md`, `references/sound-captions-sync.md`, `references/qa-rules.md` |
 | Verify or package an already-rendered video | `qa-only` | `references/qa-rules.md` |
 
@@ -42,7 +42,7 @@ Choose one primary workflow, then layer soundtrack/sync and QA references as nee
 
 Full operational rules live in `references/sound-captions-sync.md`. Hold these invariants on every deliverable:
 
-1. **Sound & music required (narrative / generated / web / social)**: never ship a silent deliverable (`local-edit` plain trim/crop/convert without narrative intent is exempt). Mix a royalty-free BGM bed low (`~0.08–0.18`, ducked under speech, license recorded); fail loudly if required audio cannot be sourced.
+1. **Sound & music required (narrative / generated / web / social)**: never ship a silent deliverable (`local-edit` plain trim/crop/convert without narrative intent is exempt). Mix a royalty-free BGM bed low (`~0.08–0.18`, ducked under speech, license recorded) unless explicitly waived by the user; fail loudly if required audio cannot be sourced.
 2. **Captions are strictly opt-in**: do NOT auto-add or burn subtitles unless requested (or explicitly required by the brief). Set `qa.expectCaptions: true` (`--expect-captions`) only when requested, and author short single-phrase cues from script via `{baseDir}/scripts/captions_from_script.py`.
 3. **Never double-caption**: before burning subtitles onto an existing video, check `probe_media.py` for soft tracks and inspect provenance/keyframes for burned-in text. Re-caption from the caption-free master; set `subtitles.sourceHasCaptions: true` when editing already-captioned footage.
 4. **Voiceover drives timing**: probe real voiceover duration (`audio.timingDriver: "voiceover"` in FFmpeg, `getAudioDurationInSeconds` in Remotion, matching `--duration` in web capture). Bind multi-scene narrated timelines with `{baseDir}/scripts/scene_timing.py` and verify via `qa_video.py --storyboard storyboard.json --voiceover ...`.

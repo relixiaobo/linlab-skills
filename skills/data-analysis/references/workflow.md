@@ -13,7 +13,7 @@ Two independent task decisions plus one display setting govern execution:
 2. **Deliverable (consumption — who reads it and will it outlive chat?)**:
    - **Answer in chat**: single fact or iterative exploration.
    - **Chat + one chart/table**: quick visual via `render_chart.py` / `render_table.py` without wrapping in a report.
-   - **Self-contained HTML report (`build_report.py`)**: shared/revisited decision records or multi-finding analyses. Shareable reports are **HTML only** (never a Markdown report deliverable; `findings_ledger.tsv` and internal working notes like `profile.md` are working/audit files, not shareable reports). Default to the lightest form that serves the reader and offer the upgrade.
+   - **Self-contained HTML report (`build_report.py`)**: shared/revisited decision records or multi-finding analyses. Shareable reports are **HTML only** (do not produce an unrequested Markdown report unless the user explicitly asks for a `.md` file; `findings_ledger.tsv` and internal working notes like `profile.md` are working/audit files, not shareable reports). Default to the lightest form that serves the reader and offer the upgrade.
 3. **Floor (holds at every tier, including Quick)**:
    - State the load-bearing metric/filter definition inline.
    - Carry data-quality caveats surfaced during profiling (duplicates, NULL keys, zero-as-missing, partial windows).
