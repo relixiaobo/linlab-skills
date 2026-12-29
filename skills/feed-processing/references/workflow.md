@@ -27,6 +27,7 @@ routes.
 
 ## Host Collections
 
-Host adapters such as Tenon `#subscribe` are read-only source collectors. Convert
-host records to a source list, then use the same portable scripts. Do not let RSS
-scripts create, edit, or delete host objects.
+External host collection adapters (such as bookmark folders, outliner tags, or
+reader exports) are read-only source collectors. Convert external records to a
+source list, then use the same portable scripts. Do not let feed scripts create,
+edit, or delete host application objects.

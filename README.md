@@ -1,6 +1,13 @@
 # Linlab Skills
 
-Personal Codex skills maintained by Linlab.
+Portable, domain-verified Agent Skills maintained by Linlab.
+
+Each skill is a self-contained package (`SKILL.md` plus deterministic `scripts/`,
+`references/`, and `assets/`) built for the open `.agents/skills/<name>`
+directory convention across agents (Codex CLI, Claude Code, Moss, Antigravity,
+Cursor, and other `SKILL.md`-compatible runtimes). Skills rely only on local
+file access and standard Python/Node scripts—never on host-specific tools or UI
+locks.
 
 ## Skills
 
@@ -17,29 +24,23 @@ Personal Codex skills maintained by Linlab.
 See `PORTFOLIO.md` for each skill's status, boundary, source of truth, and next
 action.
 
-Archived skills are kept under `archive/` for reference and are not installed by
-the default command.
+Archived skills are kept under `archive/` for reference and are not installed.
 
-## Install
+## Install (Selective by Need)
 
-For Codex CLI, copy or symlink a skill folder into the user skills directory:
+Install only the specific skill(s) matching your active workflows so your
+agent's per-turn Skill catalog stays focused and lean:
 
 ```sh
 mkdir -p ~/.agents/skills
+# Symlink (or cp -R) only the skills you actually use:
 ln -s "$PWD/skills/code-review" ~/.agents/skills/code-review
+ln -s "$PWD/skills/pdf" ~/.agents/skills/pdf
 ```
 
-To install all skills:
-
-```sh
-mkdir -p ~/.agents/skills
-for skill in skills/*; do
-  ln -s "$PWD/$skill" "$HOME/.agents/skills/${skill##*/}"
-done
-```
-
-Codex detects skill changes automatically in new sessions. If a skill does not
-appear in `/skills` or `$` completion, restart Codex CLI.
+For repository-scoped workflows, link or copy a single skill into
+`<repo>/.agents/skills/<skill-name>` instead. Avoid symlinking the entire
+`skills/*` catalog unless you are running full-portfolio evaluations.
 
 ## Validate
 

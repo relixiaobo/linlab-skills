@@ -4,6 +4,7 @@ import { access } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 async function exists(file) {
   try {
@@ -14,8 +15,28 @@ async function exists(file) {
   }
 }
 
+function ancestorSkillRoots(startDir) {
+  const found = [];
+  let dir = path.resolve(startDir);
+  while (true) {
+    found.push(
+      path.join(dir, '.agents', 'skills', 'presentation'),
+      path.join(dir, '.claude', 'skills', 'presentation'),
+      path.join(dir, '.codex', 'skills', 'presentation'),
+    );
+    const parent = path.dirname(dir);
+    if (parent === dir) break;
+    dir = parent;
+  }
+  return found;
+}
+
+const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const roots = [
   process.env.PRESENTATION_SKILL_DIR,
+  ...new Set([...ancestorSkillRoots(process.cwd()), ...ancestorSkillRoots(scriptDir)]),
+  path.join(os.homedir(), '.agents', 'skills', 'presentation'),
+  path.join(os.homedir(), '.claude', 'skills', 'presentation'),
   path.join(process.env.CODEX_HOME || path.join(os.homedir(), '.codex'), 'skills', 'presentation'),
 ].filter(Boolean);
 
