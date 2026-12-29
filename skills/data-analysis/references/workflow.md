@@ -2,7 +2,25 @@
 
 Use this lifecycle for most data analysis work. It combines broad analyst SOPs, MAGIC-style phase gates, and verification-loop discipline.
 
-Scale the lifecycle to the effort tier (see SKILL.md → Effort Tiers). A **Quick** task collapses to Profile → Answer; a **Standard** task runs a light plan plus one verification per key number; only a **Rigorous** task runs every phase with a ledger and rendered report. Always profile (Phase 2), and the **floor** (SKILL.md → Start Here) holds at every tier — definition stated, profile caveats carried, no unchecked figure; everything else flexes with the stakes.
+## Decisions, Floor, and Disclosure
+
+Two independent task decisions plus one display setting govern execution:
+
+1. **Effort Tier (stakes — what decision feeds on this?)**:
+   - **Quick**: single file or quick figure ("profile this CSV", "average X"). Collapse to Profile -> direct chat answer with the floor applied (no ledger, no HTML report, no separate plan).
+   - **Standard**: metric explanation, comparison, or bounded investigation. Profile, light plan + Definition Contract, compute, one independent verification per key number, concise findings summary.
+   - **Rigorous**: finance/revenue reconciliation, experiment ship calls, causal claims, or external decision records. Full 6-phase lifecycle with Definition Contract, findings ledger, computation + specification cross-checks, rendered HTML report, and review checklist.
+2. **Deliverable (consumption — who reads it and will it outlive chat?)**:
+   - **Answer in chat**: single fact or iterative exploration.
+   - **Chat + one chart/table**: quick visual via `render_chart.py` / `render_table.py` without wrapping in a report.
+   - **Self-contained HTML report (`build_report.py`)**: shared/revisited decision records or multi-finding analyses. Shareable reports are **HTML only** (never a Markdown report deliverable; `findings_ledger.tsv` and internal working notes like `profile.md` are working/audit files, not shareable reports). Default to the lightest form that serves the reader and offer the upgrade.
+3. **Floor (holds at every tier, including Quick)**:
+   - State the load-bearing metric/filter definition inline.
+   - Carry data-quality caveats surfaced during profiling (duplicates, NULL keys, zero-as-missing, partial windows).
+   - Sanity-check magnitude/parts before showing any ratio or figure.
+4. **Disclosure (`audience` display flag at output time)**:
+   - Lead with a plain-language answer and top caveat; gloss jargon (SRM, fan-out, Simpson's paradox) on first mention.
+   - Keep full methodology, verification detail, and ledger in progressive/collapsible `<details>` layers (`audience: "consumer"` collapses machinery by default; `audience: "analyst"` expands for audit) without ever skipping the underlying verification work.
 
 ## Phase 1: Discover
 

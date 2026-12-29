@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import re
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -14,6 +15,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[3]
 MAX_SKILL_NAME_LENGTH = 64
 MAX_DESCRIPTION_LENGTH = 1024
+MAX_ACTIVE_SKILL_MD_BYTES = 9_500
 ALLOWED_FRONTMATTER_PROPERTIES = {
     "name",
     "description",
@@ -153,6 +155,40 @@ def validate_skill_structure(skill_path: Path) -> tuple[bool, str]:
             return False, f"Top-level entry must be a directory: {name}"
         if name not in SKILL_DIRECTORY_ENTRIES and not path.is_file():
             return False, f"Top-level entry must be a file: {name}"
+
+    return validate_skill_entrypoint_budget_and_refs(skill_path)
+
+
+def validate_skill_entrypoint_budget_and_refs(skill_path: Path) -> tuple[bool, str]:
+    skill_md = skill_path / "SKILL.md"
+    size_bytes = len(skill_md.read_bytes())
+    if size_bytes > MAX_ACTIVE_SKILL_MD_BYTES:
+        return (
+            False,
+            f"SKILL.md is {size_bytes} bytes (max {MAX_ACTIVE_SKILL_MD_BYTES} bytes); "
+            "move detailed sub-workflows into references/ for progressive disclosure.",
+        )
+
+    content = skill_md.read_text(encoding="utf-8")
+    for match in re.finditer(
+        r"(?:\{baseDir\}/|(?<![A-Za-z0-9_./-]))((?:references|scripts|assets)/[A-Za-z0-9._/{},-]+)",
+        content,
+    ):
+        raw_rel = match.group(1).rstrip(".,:;)")
+        if "<" in raw_rel or ">" in raw_rel:
+            continue
+        expanded: list[str]
+        brace_match = re.search(r"\{([^{}]+)\}", raw_rel)
+        if brace_match:
+            prefix = raw_rel[:brace_match.start()]
+            suffix = raw_rel[brace_match.end():]
+            expanded = [f"{prefix}{part}{suffix}" for part in brace_match.group(1).split(",")]
+        else:
+            expanded = [raw_rel]
+        for rel in expanded:
+            if not (skill_path / rel).exists():
+                return False, f"SKILL.md references missing package path: {rel}"
+
     return True, "Skill package structure is valid!"
 
 
@@ -184,6 +220,24 @@ class SkillPackageTests(unittest.TestCase):
             with self.subTest(skill=logical_name):
                 valid, message = validate_skill_structure(skill_path)
                 self.assertTrue(valid, message)
+
+    def test_rejects_oversized_entrypoint_and_missing_local_references(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="skill_pkg_guard_") as temp:
+            fake_skills_root = Path(temp) / "skills"
+            pkg = fake_skills_root / "demo-skill"
+            pkg.mkdir(parents=True)
+            # Temporarily validate against a synthetic active-like skill folder by checking the helper branches.
+            oversized = "---\nname: demo-skill\ndescription: Demo.\n---\n" + ("x" * (MAX_ACTIVE_SKILL_MD_BYTES + 100))
+            (pkg / "SKILL.md").write_text(oversized, encoding="utf-8")
+            valid, message = validate_skill_entrypoint_budget_and_refs(pkg)
+            self.assertFalse(valid)
+            self.assertIn("bytes", message)
+
+            broken_ref = "---\nname: demo-skill\ndescription: Demo.\n---\nRead `references/missing-guide.md` first.\n"
+            (pkg / "SKILL.md").write_text(broken_ref, encoding="utf-8")
+            valid, message = validate_skill_entrypoint_budget_and_refs(pkg)
+            self.assertFalse(valid)
+            self.assertIn("references/missing-guide.md", message)
 
 
 def main(argv: list[str]) -> int:

@@ -16,6 +16,9 @@ async function exists(file) {
 
 const roots = [
   process.env.PRESENTATION_SKILL_DIR,
+  path.join(process.cwd(), '.agents', 'skills', 'presentation'),
+  path.join(os.homedir(), '.agents', 'skills', 'presentation'),
+  path.join(os.homedir(), '.claude', 'skills', 'presentation'),
   path.join(process.env.CODEX_HOME || path.join(os.homedir(), '.codex'), 'skills', 'presentation'),
 ].filter(Boolean);
 
