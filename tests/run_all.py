@@ -15,6 +15,7 @@ from integration.skills.baseline_comparison import compare_baseline
 ROOT = Path(__file__).resolve().parents[1]
 QUICK_VALIDATE = Path.home() / ".codex" / "skills" / ".system" / "skill-creator" / "scripts" / "quick_validate.py"
 SKILLS = [
+    ("code-delivery", "skills/code-delivery"),
     ("code-review", "skills/code-review"),
     ("data-analysis", "skills/data-analysis"),
     ("document", "skills/document"),
@@ -130,6 +131,7 @@ def main(baseline_path: Path | None = None) -> int:
         ]))
 
     checks.extend([
+        run("code-delivery", [sys.executable, "tests/integration/code-delivery/run_checks.py"]),
         run("code-review", [sys.executable, "tests/integration/code-review/run_checks.py"]),
         run("artifact-skills", [sys.executable, "tests/integration/artifact-skills/run_checks.py"]),
         run("presentation", [sys.executable, "tests/integration/presentation/run_checks.py"]),
@@ -142,6 +144,7 @@ def main(baseline_path: Path | None = None) -> int:
     python_files = [
         "tests/run_all.py",
         "tests/integration/artifact-skills/run_checks.py",
+        "tests/integration/code-delivery/run_checks.py",
         "tests/integration/code-review/run_checks.py",
         "tests/integration/feed-processing/run_checks.py",
         "evals/judges/common.py",
@@ -171,6 +174,7 @@ def main(baseline_path: Path | None = None) -> int:
         "tests/fixtures/evals/fake_judge.py",
         "tests/fixtures/evals/fake_mutating_judge.py",
         "tests/fixtures/evals/fake_secondary_judge.py",
+        "skills/code-delivery/scripts/git_hygiene.py",
         "skills/document/scripts/docx_tool.py",
         "skills/presentation/scripts/pptx_tool.py",
         "skills/presentation/scripts/evidence_tool.py",

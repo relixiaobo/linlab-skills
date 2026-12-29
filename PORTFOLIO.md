@@ -20,6 +20,7 @@ retiring skills.
 
 | Skill | Status | Source of truth | Primary object | Verification / quality bar | Notes |
 | --- | --- | --- | --- | --- | --- |
+| `code-delivery` | active | Repository instructions (`AGENTS.md`), Git worktrees/commits, native test & UI surfaces | Verified code change, clean commit/PR, and safely retired worktree | Linked-worktree isolation, root-cause test & isolated live-UI checks, literal `--no-ext-diff` inspection, explicit publication authority, and `git_hygiene.py` squash-aware teardown check | Execution & Git delivery counterpart between `shape-product-spec` and `code-review`. |
 | `code-review` | active | Git diff, PR, implementation, review comments | Review findings | Correctness and simplification findings with concrete evidence and impact | Clear domain-specific workflow; keep separate. |
 | `data-analysis` | active | Raw data, metric definitions, SQL/Python, findings ledger | Trustworthy findings | Profile data, define metric/grain/window, verify key numbers, triangulate specification | Evidence layer for later reports, decks, and workbooks. |
 | `document` | active | Markdown/structured source or native DOCX when required | Reading/review artifact | Source fidelity, section structure, DOCX semantics, comments/redlines, reader questions | Optimized for agent-maintained documents and Word review workflows. |

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code Delivery"
+  short_description: "Isolate worktrees, verify fixes, and ship clean Git/PR changes"
+  default_prompt: "Use $code-delivery to isolate this repository task safely, verify root-cause fixes without weakening assertions, and handle Git commits, PRs, or worktree cleanup within explicit authorization."

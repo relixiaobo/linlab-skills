@@ -11,6 +11,7 @@ locks.
 
 ## Skills
 
+- `code-delivery` - safe repository worktree isolation, root-cause implementation and verification, clean Git diffs/commits, explicit PR publication gates, and squash-aware worktree teardown.
 - `code-review` - evidence-based PR, diff, and implementation review across the affected behavior and relevant existing code.
 - `data-analysis` - trustworthy analysis of files, tables, metrics, experiments, and trends.
 - `document` - source-first professional documents, DOCX/Word workflows, comments, redlines, and reader tests.
