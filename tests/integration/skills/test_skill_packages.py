@@ -35,6 +35,7 @@ ALLOWED_SKILL_TOP_LEVEL = {
 }
 SKILL_DIRECTORY_ENTRIES = {"agents", "references", "scripts", "assets"}
 SKILL_PACKAGES = (
+    ("code-delivery", ROOT / "skills" / "code-delivery"),
     ("code-review", ROOT / "skills" / "code-review"),
     ("data-analysis", ROOT / "skills" / "data-analysis"),
     ("document", ROOT / "skills" / "document"),
